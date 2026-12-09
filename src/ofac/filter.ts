@@ -53,10 +53,9 @@ export const checkAddressSanctions = (
     );
   }
   const basePath = base.pathname.replace(/\/+$/, "");
-  const endpoint = new URL(
-    `${basePath}/v1/check/${encodeURIComponent(address.trim())}?only=sanctions`,
-    base.origin
-  );
+  const endpoint = new URL(base.origin);
+  endpoint.pathname = `${basePath}/v1/check/${encodeURIComponent(address.trim())}`;
+  endpoint.searchParams.set("only", "sanctions");
 
   return new Promise((resolve, reject) => {
     const req = https.get(
